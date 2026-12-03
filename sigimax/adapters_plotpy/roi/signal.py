@@ -282,7 +282,7 @@ class SegmentROIPlotPyAdapter(BaseSingleROIPlotPyAdapter[SegmentROI, AnnotatedXR
         # Apply default range style so pen/brush/symbol attributes are set
         item.shape.set_style("plot", "range")
         # Provide curve coordinates for clipped rendering
-        x, y = obj.xydata
+        x, y = obj.x, obj.y
         if x is not None and y is not None:
             item.shape.set_signal_curve(x, y)
         if fill_color is not None:
