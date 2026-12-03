@@ -24,6 +24,7 @@ from sigima.objects import (
     SegmentROI,
     create_image,
     create_image_roi,
+    create_signal,
     create_signal_roi,
 )
 from sigima.tests.data import create_multigaussian_image, create_paracetamol_signal
@@ -45,6 +46,7 @@ __all__ = [
     "test_roi_from_new_item",
     "test_signal_roi_attributes_kept",
     "test_signal_roi_roundtrip",
+    "test_signal_roi_with_uncertainty",
 ]
 
 
@@ -73,6 +75,24 @@ def test_signal_roi_roundtrip():
         orig_coords = original.get_physical_coords(sig)
         rec_coords = recovered.get_physical_coords(sig)
         np.testing.assert_allclose(rec_coords, orig_coords, rtol=1e-6)
+
+
+@pytest.mark.parametrize("with_dx", [False, True], ids=["dy-only", "dx-and-dy"])
+def test_signal_roi_with_uncertainty(with_dx):
+    """Uncertainty rows are not curve coordinates in the ROI plot item."""
+    with qt_app_context(exec_loop=False):
+        x = np.arange(10.0)
+        y = 2.0 * x
+        dy = np.full_like(x, 0.2)
+        dx = np.full_like(x, 0.1) if with_dx else None
+        signal = create_signal("uncertain signal", x, y, dx=dx, dy=dy)
+        original = create_signal_roi([2.0, 6.0]).get_single_roi(0)
+
+        item = singleroi_to_plotitem(original, signal)
+        recovered = plotitem_to_singleroi(item, signal)
+
+        assert isinstance(recovered, SegmentROI)
+        np.testing.assert_allclose(recovered.coords, [2.0, 6.0])
 
 
 # ---------------------------------------------------------------------------
