@@ -15,6 +15,18 @@ msgstr ""
 msgid "Version 1.1"
 msgstr "Version 1.1"
 
+msgid "SigimaX Version 1.1.2"
+msgstr "SigimaX Version 1.1.2"
+
+msgid "PyQt5 5.15.10 or later is required: it avoids main-window startup crashes on Python 3.14 seen with versions 5.15.6 to 5.15.9."
+msgstr "PyQt5 5.15.10 ou ultérieur est requis : il évite les plantages au démarrage de la fenêtre principale sous Python 3.14 observés avec les versions 5.15.6 à 5.15.9."
+
+msgid "psutil 5.9.0 or later is required: it provides CPython 3.10 wheels for Windows and Linux x86-64, avoiding local C-extension builds on these platforms."
+msgstr "psutil 5.9.0 ou ultérieur est requis : il fournit des wheels CPython 3.10 pour Windows et Linux x86-64, évitant la compilation locale d'extensions C sur ces plateformes."
+
+msgid "setuptools 77.0.3 or later is required to build the package using its PEP 639 license metadata (fixes [Issue #81](https://github.com/DataLab-Platform/SigimaX/issues/81))."
+msgstr "setuptools 77.0.3 ou ultérieur est requis pour construire le paquet avec ses métadonnées de licence PEP 639 (corrige [l'issue #81](https://github.com/DataLab-Platform/SigimaX/issues/81))."
+
 msgid "SigimaX Version 1.1.1"
 msgstr "SigimaX Version 1.1.1"
 

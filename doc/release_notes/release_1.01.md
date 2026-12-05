@@ -1,5 +1,14 @@
 # Version 1.1 #
 
+## SigimaX Version 1.1.2 ##
+
+### Requirements ###
+
+* **Third-party**:
+  * PyQt5 5.15.10 or later is required: it avoids main-window startup crashes on Python 3.14 seen with versions 5.15.6 to 5.15.9.
+  * psutil 5.9.0 or later is required: it provides CPython 3.10 wheels for Windows and Linux x86-64, avoiding local C-extension builds on these platforms.
+  * setuptools 77.0.3 or later is required to build the package using its PEP 639 license metadata (fixes [Issue #81](https://github.com/DataLab-Platform/SigimaX/issues/81)).
+
 ## SigimaX Version 1.1.1 ##
 
 ### Changes ###

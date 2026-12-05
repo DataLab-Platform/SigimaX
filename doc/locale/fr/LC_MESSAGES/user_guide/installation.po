@@ -144,7 +144,7 @@ msgstr "Plugins HDF5 pour Windows, MacOS et Linux"
 msgid "psutil"
 msgstr ""
 
-msgid ">= 5.7"
+msgid ">= 5.9.0"
 msgstr ""
 
 msgid "Cross-platform lib for process and system monitoring."
@@ -165,7 +165,7 @@ msgstr "Modules optionnels pour le support de l'interface graphique (Qt) :"
 msgid "PyQt5"
 msgstr ""
 
-msgid ">= 5.15.6"
+msgid ">= 5.15.10"
 msgstr ""
 
 msgid "Python bindings for the Qt cross platform application toolkit"
