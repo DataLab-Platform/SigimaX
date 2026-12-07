@@ -78,6 +78,32 @@ class _CurveClippedXRangeSelection(XRangeSelection):
         self._curve_x: np.ndarray | None = None
         self._curve_y: np.ndarray | None = None
         self._fill_color: QG.QColor | None = None
+        # Last explicit bounds; a whole-range drag must not change this anchor.
+        self.index_anchor: tuple[float, float] | None = None
+
+    def set_range(self, _min: float, _max: float, dosignal: bool = True) -> None:
+        if self.index_anchor is not None:
+            self.index_anchor = (_min, _max)
+        super().set_range(_min, _max, dosignal)
+
+    def move_point_to(
+        self, handle: int, pos: tuple[float, float], ctrl: bool = False
+    ) -> None:
+        if self.index_anchor is not None and handle in (0, 1):
+            bounds = list(self.get_range())
+            bounds[handle] = pos[0]
+            self.index_anchor = tuple(bounds)
+        super().move_point_to(handle, pos, ctrl)
+
+    def hit_test(self, pos: QC.QPointF) -> tuple[float, float, bool, None]:
+        """Move a collapsed index range by its line; keep its marker for resizing."""
+        distance, handle, inside, other = super().hit_test(pos)
+        if self.index_anchor is not None and self._min == self._max:
+            _, _, y = self.get_handles_pos()
+            symbol = self.sel_symbol if self.selected else self.symbol
+            if abs(pos.y() - y) > symbol.size().height() / 2:
+                handle = 2
+        return distance, handle, inside, other
 
     def set_signal_curve(self, x: np.ndarray, y: np.ndarray) -> None:
         """Attach the signal curve coordinates used to clip the fill area."""
@@ -252,6 +278,7 @@ class _CurveClippedAnnotatedXRange(AnnotatedXRange):  # pylint: disable=abstract
     false positive inherited from upstream."""
 
     SHAPE_CLASS = _CurveClippedXRangeSelection
+    shape: _CurveClippedXRangeSelection
 
 
 class SegmentROIPlotPyAdapter(BaseSingleROIPlotPyAdapter[SegmentROI, AnnotatedXRange]):
@@ -278,6 +305,8 @@ class SegmentROIPlotPyAdapter(BaseSingleROIPlotPyAdapter[SegmentROI, AnnotatedXR
         """
         xmin, xmax = self.single_roi.get_physical_coords(obj)
         item = _CurveClippedAnnotatedXRange(xmin, xmax)
+        if self.single_roi.indices:
+            item.shape.index_anchor = (xmin, xmax)
         item.setTitle(self.single_roi.title)
         # Apply default range style so pen/brush/symbol attributes are set
         item.shape.set_style("plot", "range")
@@ -305,6 +334,33 @@ class SegmentROIPlotPyAdapter(BaseSingleROIPlotPyAdapter[SegmentROI, AnnotatedXR
     def _round_coords(cls, obj: SignalObj, coords: list[float]) -> list[float]:
         """Round segment coordinates to a precision suited to the signal"""
         return round_signal_coords(obj, coords)
+
+    @classmethod
+    def _update_index_roi(
+        cls, roi: SegmentROI, obj: SignalObj, item: AnnotatedXRange, initial: np.ndarray
+    ) -> None:
+        """Snap a translated slice to the grid; resize by physical bounds."""
+        assert isinstance(item, _CurveClippedAnnotatedXRange)
+        assert item.shape.index_anchor is not None
+        anchor = np.sort(item.shape.index_anchor)
+        left, right = anchor - initial
+        # set_range can also translate the item in one call. Mouse translations
+        # leave the anchor untouched, regardless of accumulated float rounding.
+        tolerance = np.abs(np.spacing([*initial, *anchor])).max()
+        if left != right and (left == 0 or right == 0 or abs(left - right) > tolerance):
+            roi.set_physical_coords(obj, anchor)
+            origin = anchor[0]
+        else:
+            origin = initial[0]
+        shift = min(item.get_range()) - origin
+        if shift == 0:
+            return
+        x = obj.x
+        start, stop, _ = slice(*roi.coords).indices(x.size)
+        size = stop - start
+        nearest = obj.physical_to_indices([x[start] + shift])[0]
+        start = min(nearest, x.size - size)
+        roi.set_indices_coords(obj, np.array([start, start + size]))
 
 
 class SignalROIPlotPyAdapter(BaseROIPlotPyAdapter[SignalROI]):
