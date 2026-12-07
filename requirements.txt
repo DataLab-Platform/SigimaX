@@ -1,7 +1,7 @@
 Coverage
 PlotPy >= 2.12.1
 PyQt5 >= 5.15.10
-Sigima >= 1.4.0
+Sigima >= 1.4.2
 guidata >= 3.17.3
 hdf5plugin >= 4.0
 myst-nb
