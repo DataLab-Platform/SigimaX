@@ -1,12 +1,12 @@
 Coverage
 PlotPy >= 2.12.1
-PyQt5 >= 5.15.6
-Sigima >= 1.4.0
+PyQt5 >= 5.15.10
+Sigima >= 1.4.2
 guidata >= 3.17.3
 hdf5plugin >= 4.0
 myst-nb
 myst_parser
-psutil >= 5.7
+psutil >= 5.9.0
 pydata-sphinx-theme
 pylint
 pytest

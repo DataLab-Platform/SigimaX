@@ -113,6 +113,15 @@ class BaseSingleROIPlotPyAdapter(Generic[TypeSingleROI, TypeROIItem], abc.ABC):
         """
 
     @classmethod
+    def _update_index_roi(
+        cls, roi: TypeSingleROI, obj: TypeObj, item: TypeROIItem, initial: np.ndarray
+    ) -> None:
+        """Apply a change to an item whose original ROI uses indices."""
+        coords = cls._item_coords(item)
+        if not np.allclose(coords, initial, rtol=1e-12, atol=1e-12):
+            roi.set_physical_coords(obj, np.array(coords, float))
+
+    @classmethod
     def from_plot_item(
         cls, item: TypeROIItem, obj: TypeObj | None = None
     ) -> TypeSingleROI:
@@ -135,24 +144,24 @@ class BaseSingleROIPlotPyAdapter(Generic[TypeSingleROI, TypeROIItem], abc.ABC):
         Returns:
             Single ROI
         """
-        coords = cls._item_coords(item)
         title = str(item.title().text())
         original, initial = _ITEM_ORIGINS.get(item, (None, None))
         if original is None:
+            coords = cls._item_coords(item)
             if obj is not None:
                 coords = cls._round_coords(obj, coords)
             return cls.ROI_CLASS(coords, False, title)
         roi = copy.deepcopy(original)
         roi.title = title
-        if np.allclose(coords, initial, rtol=1e-12, atol=1e-12):
-            return roi
         if roi.indices and obj is not None:
-            roi.set_physical_coords(obj, np.array(coords, float))
+            cls._update_index_roi(roi, obj, item, initial)
         else:
-            if obj is not None:
-                coords = cls._round_coords(obj, coords)
-            roi.indices = False
-            roi.coords = np.array(coords, float)
+            coords = cls._item_coords(item)
+            if not np.allclose(coords, initial, rtol=1e-12, atol=1e-12):
+                if obj is not None:
+                    coords = cls._round_coords(obj, coords)
+                roi.indices = False
+                roi.coords = np.array(coords, float)
         roi.check_coords()
         return roi
 

@@ -20,10 +20,10 @@ The `sigimax` package requires the following Python modules:
       - >= 4.0
       - HDF5 Plugins for Windows, MacOS, and Linux
     * - psutil
-      - >= 5.7
+      - >= 5.9.0
       - Cross-platform lib for process and system monitoring.
     * - Sigima
-      - >= 1.4.0
+      - >= 1.4.2
       - Scientific computing engine for 1D signals and 2D images, part of the DataLab open-source platform.
 
 Optional modules for GUI support (Qt):
@@ -36,7 +36,7 @@ Optional modules for GUI support (Qt):
       - Version
       - Summary
     * - PyQt5
-      - >= 5.15.6
+      - >= 5.15.10
       - Python bindings for the Qt cross platform application toolkit
 
 Optional modules for development:
@@ -68,7 +68,7 @@ Optional modules for building the documentation:
       - Version
       - Summary
     * - PyQt5
-      - >= 5.15.6
+      - >= 5.15.10
       - Python bindings for the Qt cross platform application toolkit
     * - sphinx
       - 

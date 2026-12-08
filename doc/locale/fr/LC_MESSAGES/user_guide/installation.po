@@ -144,7 +144,7 @@ msgstr "Plugins HDF5 pour Windows, MacOS et Linux"
 msgid "psutil"
 msgstr ""
 
-msgid ">= 5.7"
+msgid ">= 5.9.0"
 msgstr ""
 
 msgid "Cross-platform lib for process and system monitoring."
@@ -153,7 +153,7 @@ msgstr "Bibliothèque multiplateforme pour la surveillance des processus et du s
 msgid "Sigima"
 msgstr ""
 
-msgid ">= 1.4.0"
+msgid ">= 1.4.2"
 msgstr ""
 
 msgid "Scientific computing engine for 1D signals and 2D images, part of the DataLab open-source platform."
@@ -165,7 +165,7 @@ msgstr "Modules optionnels pour le support de l'interface graphique (Qt) :"
 msgid "PyQt5"
 msgstr ""
 
-msgid ">= 5.15.6"
+msgid ">= 5.15.10"
 msgstr ""
 
 msgid "Python bindings for the Qt cross platform application toolkit"

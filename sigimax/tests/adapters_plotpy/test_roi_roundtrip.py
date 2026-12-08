@@ -24,6 +24,7 @@ from sigima.objects import (
     SegmentROI,
     create_image,
     create_image_roi,
+    create_signal,
     create_signal_roi,
 )
 from sigima.tests.data import create_multigaussian_image, create_paracetamol_signal
@@ -43,8 +44,10 @@ __all__ = [
     "test_image_roi_roundtrip_rectangle",
     "test_moved_roi_in_indices_without_object",
     "test_roi_from_new_item",
+    "test_signal_index_roi_translation",
     "test_signal_roi_attributes_kept",
     "test_signal_roi_roundtrip",
+    "test_signal_roi_with_uncertainty",
 ]
 
 
@@ -73,6 +76,24 @@ def test_signal_roi_roundtrip():
         orig_coords = original.get_physical_coords(sig)
         rec_coords = recovered.get_physical_coords(sig)
         np.testing.assert_allclose(rec_coords, orig_coords, rtol=1e-6)
+
+
+@pytest.mark.parametrize("with_dx", [False, True], ids=["dy-only", "dx-and-dy"])
+def test_signal_roi_with_uncertainty(with_dx):
+    """Uncertainty rows are not curve coordinates in the ROI plot item."""
+    with qt_app_context(exec_loop=False):
+        x = np.arange(10.0)
+        y = 2.0 * x
+        dy = np.full_like(x, 0.2)
+        dx = np.full_like(x, 0.1) if with_dx else None
+        signal = create_signal("uncertain signal", x, y, dx=dx, dy=dy)
+        original = create_signal_roi([2.0, 6.0]).get_single_roi(0)
+
+        item = singleroi_to_plotitem(original, signal)
+        recovered = plotitem_to_singleroi(item, signal)
+
+        assert isinstance(recovered, SegmentROI)
+        np.testing.assert_allclose(recovered.coords, [2.0, 6.0])
 
 
 # ---------------------------------------------------------------------------
@@ -263,11 +284,42 @@ def test_signal_roi_attributes_kept(indices: bool):
         item = singleroi_to_plotitem(original, sig)
         assert plotitem_to_singleroi(item, sig) == original
 
-        item.set_range(float(sig.x[60]), float(sig.x[110]))
+        xmin, xmax = item.get_range()
+        shift = float(sig.x[60] - sig.x[50])
+        item.set_range(xmin + shift, xmax + shift)
         moved = plotitem_to_singleroi(item, sig)
         assert moved.indices is indices
         expected = [60, 110] if indices else [sig.x[60], sig.x[110]]
         np.testing.assert_allclose(moved.coords, expected, rtol=1e-6)
+
+
+@pytest.mark.parametrize("direction", [1, -1], ids=["increasing", "decreasing"])
+def test_signal_index_roi_translation(direction):
+    """Dragging the whole segment snaps to samples without resizing at the edges."""
+    x = direction * np.arange(11.0)
+    with qt_app_context(exec_loop=False):
+        sig = create_signal("grid", x, x)
+        for bounds, shift, expected in (
+            ([2, 6], 0.25, [2, 6]),
+            ([2, 6], 0.75, [3, 7]),
+            ([2, 3], 0.75, [3, 4]),
+            ([2, 6], 20, [7, 11]),
+            ([2, 6], -20, [0, 4]),
+        ):
+            original = create_signal_roi(bounds, indices=True)[0]
+            item = singleroi_to_plotitem(original, sig)
+            xmin, xmax = item.get_range()
+            item.set_range(xmin + direction * shift, xmax + direction * shift)
+            moved = plotitem_to_singleroi(item, sig)
+            assert moved.indices
+            assert moved.coords.tolist() == expected
+
+        # Moving just one endpoint is a resize, not a translation.
+        original = create_signal_roi([2, 6], indices=True)[0]
+        item = singleroi_to_plotitem(original, sig)
+        item.set_range(*sorted([x[2], x[6]]))
+        resized = plotitem_to_singleroi(item, sig)
+        assert resized.coords.tolist() == [2, 7]
 
 
 def test_roi_from_new_item():

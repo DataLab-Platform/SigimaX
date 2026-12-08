@@ -15,6 +15,27 @@ msgstr ""
 msgid "Version 1.1"
 msgstr "Version 1.1"
 
+msgid "SigimaX Version 1.1.2"
+msgstr "SigimaX Version 1.1.2"
+
+msgid "Sigima 1.4.2 or later is required so that a signal ROI's displayed bounds match its first and last selected samples on both increasing and decreasing axes."
+msgstr "Sigima 1.4.2 ou ultérieur est requis pour que les bornes affichées d'une ROI de signal correspondent au premier et au dernier échantillon sélectionnés, que l'axe soit croissant ou décroissant."
+
+msgid "PyQt5 5.15.10 or later is required: it avoids main-window startup crashes on Python 3.14 seen with versions 5.15.6 to 5.15.9."
+msgstr "PyQt5 5.15.10 ou ultérieur est requis : il évite les plantages au démarrage de la fenêtre principale sous Python 3.14 observés avec les versions 5.15.6 à 5.15.9."
+
+msgid "psutil 5.9.0 or later is required: it provides CPython 3.10 wheels for Windows and Linux x86-64, avoiding local C-extension builds on these platforms."
+msgstr "psutil 5.9.0 ou ultérieur est requis : il fournit des wheels CPython 3.10 pour Windows et Linux x86-64, évitant la compilation locale d'extensions C sur ces plateformes."
+
+msgid "setuptools 77.0.3 or later is required to build the package using its PEP 639 license metadata (fixes [Issue #81](https://github.com/DataLab-Platform/SigimaX/issues/81))."
+msgstr "setuptools 77.0.3 ou ultérieur est requis pour construire le paquet avec ses métadonnées de licence PEP 639 (corrige [l'issue #81](https://github.com/DataLab-Platform/SigimaX/issues/81))."
+
+msgid "Dragging an index-based signal ROI now preserves its sample count, even at the ends of the signal. A single-sample ROI can be moved by dragging its line away from the endpoint marker; the marker still resizes the ROI (fixes [Issue #83](https://github.com/DataLab-Platform/SigimaX/issues/83))."
+msgstr "Déplacer une ROI de signal définie en indices conserve désormais son nombre d'échantillons, même aux extrémités du signal. Pour déplacer une ROI d'un seul échantillon, saisir sa ligne en dehors de la poignée ; la poignée permet toujours de la redimensionner (corrige [l'issue #83](https://github.com/DataLab-Platform/SigimaX/issues/83))."
+
+msgid "Signal ROIs are now correctly aligned on signals with uncertainty rows."
+msgstr "Les ROI de signal sont désormais correctement alignées sur les courbes comportant des lignes d'incertitude."
+
 msgid "SigimaX Version 1.1.1"
 msgstr "SigimaX Version 1.1.1"
 
