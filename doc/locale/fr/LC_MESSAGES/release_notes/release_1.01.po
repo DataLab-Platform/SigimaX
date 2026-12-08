@@ -33,6 +33,9 @@ msgstr "setuptools 77.0.3 ou ultérieur est requis pour construire le paquet ave
 msgid "Dragging an index-based signal ROI now preserves its sample count, even at the ends of the signal. A single-sample ROI can be moved by dragging its line away from the endpoint marker; the marker still resizes the ROI (fixes [Issue #83](https://github.com/DataLab-Platform/SigimaX/issues/83))."
 msgstr "Déplacer une ROI de signal définie en indices conserve désormais son nombre d'échantillons, même aux extrémités du signal. Pour déplacer une ROI d'un seul échantillon, saisir sa ligne en dehors de la poignée ; la poignée permet toujours de la redimensionner (corrige [l'issue #83](https://github.com/DataLab-Platform/SigimaX/issues/83))."
 
+msgid "Signal ROIs are now correctly aligned on signals with uncertainty rows."
+msgstr "Les ROI de signal sont désormais correctement alignées sur les courbes comportant des lignes d'incertitude."
+
 msgid "SigimaX Version 1.1.1"
 msgstr "SigimaX Version 1.1.1"
 

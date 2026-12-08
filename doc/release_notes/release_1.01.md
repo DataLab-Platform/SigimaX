@@ -14,6 +14,7 @@
 ### Fixes ###
 
 * Dragging an index-based signal ROI now preserves its sample count, even at the ends of the signal. A single-sample ROI can be moved by dragging its line away from the endpoint marker; the marker still resizes the ROI (fixes [Issue #83](https://github.com/DataLab-Platform/SigimaX/issues/83)).
+* Signal ROIs are now correctly aligned on signals with uncertainty rows.
 
 ## SigimaX Version 1.1.1 ##
 
