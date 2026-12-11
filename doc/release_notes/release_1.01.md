@@ -1,5 +1,11 @@
 # Version 1.1 #
 
+## SigimaX Version 1.1.3 ##
+
+### Fixes ###
+
+* Images containing infinite values but no NaN value, e.g. the result of a division by an image containing zeros, are now displayed: as in images containing NaN values, these values are replaced by 0 for display (fixes [Issue #87](https://github.com/DataLab-Platform/SigimaX/issues/87)).
+
 ## SigimaX Version 1.1.2 ##
 
 ### Requirements ###
