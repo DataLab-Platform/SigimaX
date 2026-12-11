@@ -30,6 +30,7 @@ pytestmark = pytest.mark.gui
 
 __all__ = [
     "test_image_make_item",
+    "test_image_non_finite_values",
     "test_image_update_item",
     "test_signal_make_item",
     "test_signal_metadata_options",
@@ -125,6 +126,36 @@ def test_image_update_item():
         adapter.update_item(item, data_changed=True)
 
         np.testing.assert_array_equal(item.data, img.data.real)
+
+
+# ---------------------------------------------------------------------------
+# Image — non-finite values
+# ---------------------------------------------------------------------------
+
+
+def test_image_non_finite_values():
+    """Infinite values are shown as 0, even when the image has no NaN value."""
+    with qt_app_context(exec_loop=False):
+        img = create_multigaussian_image()
+        data = img.data.astype(np.float64)
+        data[0, :2] = np.inf, -np.inf
+        img.data = data
+        adapter: ImageObjPlotPyAdapter = create_adapter_from_object(img)
+        item = adapter.make_item()
+        np.testing.assert_array_equal(
+            item.data, np.nan_to_num(data, posinf=0, neginf=0)
+        )
+        assert np.isfinite(item.get_lut_range()).all()
+
+        img.data = data * 2.0
+        item.plot = MagicMock()
+        adapter.update_item(item, data_changed=True)
+        np.testing.assert_array_equal(
+            item.data, np.nan_to_num(img.data, posinf=0, neginf=0)
+        )
+        assert np.isfinite(item.get_lut_range()).all()
+        # Only the displayed data is modified, not the image data
+        assert np.isinf(img.data[0, :2]).all()
 
 
 # ---------------------------------------------------------------------------
