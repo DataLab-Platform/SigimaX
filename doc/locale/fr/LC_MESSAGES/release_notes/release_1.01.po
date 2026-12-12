@@ -15,11 +15,38 @@ msgstr ""
 msgid "Version 1.1"
 msgstr "Version 1.1"
 
+msgid "SigimaX Version 1.1.3"
+msgstr "SigimaX Version 1.1.3"
+
+msgid "Requirements"
+msgstr "Exigences"
+
+msgid "**PlotPyStack**:"
+msgstr "**PlotPyStack** :"
+
+msgid "guidata 3.17.4 or later is required: an application based on the SigimaX main window no longer closes abruptly when a warning or any other output is written to its internal console while a plot is being drawn (e.g. with the signal statistics tool), and the HDF5 browser shows arrays containing infinite values without warnings."
+msgstr "guidata 3.17.4 ou ultérieur est requis : une application fondée sur la fenêtre principale de SigimaX ne se ferme plus brutalement lorsqu'un avertissement ou toute autre sortie est écrit dans sa console interne pendant le tracé d'un graphique (par exemple avec l'outil de statistiques du signal), et le navigateur HDF5 affiche sans avertissement les tableaux contenant des valeurs infinies."
+
+msgid "PlotPy 2.13.0 or later is required: the signal statistics tool shows the distance between its cursors, whatever the signals, and no longer emits warnings when its range contains no sample."
+msgstr "PlotPy 2.13.0 ou ultérieur est requis : l'outil de statistiques du signal affiche la distance entre ses curseurs, quels que soient les signaux, et n'émet plus d'avertissement lorsque sa plage ne contient aucun échantillon."
+
+msgid "Fixes"
+msgstr "Corrections"
+
+msgid "Images containing infinite values but no NaN value, e.g. the result of a division by an image containing zeros, are now displayed: as in images containing NaN values, these values are replaced by 0 for display (fixes [Issue #87](https://github.com/DataLab-Platform/SigimaX/issues/87))."
+msgstr "Les images contenant des valeurs infinies mais aucune valeur NaN, par exemple le résultat d'une division par une image contenant des zéros, sont désormais affichées : comme dans les images contenant des valeurs NaN, ces valeurs sont remplacées par 0 à l'affichage (corrige [l'issue #87](https://github.com/DataLab-Platform/SigimaX/issues/87))."
+
 msgid "SigimaX Version 1.1.2"
 msgstr "SigimaX Version 1.1.2"
 
+msgid "**DataLab-Platform**:"
+msgstr "**DataLab-Platform** :"
+
 msgid "Sigima 1.4.2 or later is required so that a signal ROI's displayed bounds match its first and last selected samples on both increasing and decreasing axes."
 msgstr "Sigima 1.4.2 ou ultérieur est requis pour que les bornes affichées d'une ROI de signal correspondent au premier et au dernier échantillon sélectionnés, que l'axe soit croissant ou décroissant."
+
+msgid "**Third-party**:"
+msgstr "**Bibliothèques tierces** :"
 
 msgid "PyQt5 5.15.10 or later is required: it avoids main-window startup crashes on Python 3.14 seen with versions 5.15.6 to 5.15.9."
 msgstr "PyQt5 5.15.10 ou ultérieur est requis : il évite les plantages au démarrage de la fenêtre principale sous Python 3.14 observés avec les versions 5.15.6 à 5.15.9."
@@ -48,9 +75,6 @@ msgstr "Chaque version publiée sur GitHub fournit désormais la wheel, l'archiv
 msgid "Release candidates (`vX.Y.Z-rcN`) are now published on TestPyPI, so that they can be tested before the final release"
 msgstr "Les versions candidates (`vX.Y.Z-rcN`) sont désormais publiées sur TestPyPI, afin de pouvoir être testées avant la version finale"
 
-msgid "Fixes"
-msgstr "Corrections"
-
 msgid "The remote-control widget example no longer tries to use the connection after it is cancelled, and the workspace example clarifies which HDF5 hooks it implements (fixes [Issue #78](https://github.com/DataLab-Platform/SigimaX/issues/78))."
 msgstr "L'exemple des widgets de contrôle à distance n'essaie plus d'utiliser la connexion après son annulation, et l'exemple d'espace de travail précise les points d'extension HDF5 qu'il implémente (corrige [l'issue #78](https://github.com/DataLab-Platform/SigimaX/issues/78))."
 
@@ -60,26 +84,14 @@ msgstr "`--version` affiche désormais le nom et la version de l'application act
 msgid "SigimaX Version 1.1.0"
 msgstr "SigimaX Version 1.1.0"
 
-msgid "Requirements"
-msgstr "Exigences"
-
-msgid "**DataLab-Platform**:"
-msgstr "**DataLab-Platform** :"
-
 msgid "Sigima 1.4.0 or later is required: the HDF5 import modules use its experimental-source API, integer conversions use its precision-preserving converter, and the tooltips of rectangular ROIs use its pixel-range conversions."
 msgstr "Sigima 1.4.0 ou ultérieur est requis : les modules d'import HDF5 utilisent son API d'origine expérimentale, les conversions d'entiers son convertisseur préservant la précision, et les info-bulles des ROI rectangulaires ses conversions en plages de pixels."
-
-msgid "**PlotPyStack**:"
-msgstr "**PlotPyStack** :"
 
 msgid "guidata 3.17.2 or later is required: the splash screen and the watermark of empty plots use its `get_pixmap` function to show high-resolution images on high-DPI displays, and it gives every window a title bar following the color theme on Windows (closes [Issue #60](https://github.com/DataLab-Platform/SigimaX/issues/60))."
 msgstr "guidata 3.17.2 ou ultérieur est requis : l'écran de démarrage et le filigrane des graphiques vides utilisent sa fonction `get_pixmap` pour afficher des images en haute résolution sur les écrans haute résolution, et il donne à chaque fenêtre une barre de titre suivant le thème de couleurs sous Windows (corrige [Issue #60](https://github.com/DataLab-Platform/SigimaX/issues/60))."
 
 msgid "PlotPy 2.12.1 or later is required: auto downsampling of signals relies on its min/max downsampling, which keeps narrow peaks and the envelope of noisy signals."
 msgstr "PlotPy 2.12.1 ou ultérieur est requis : le sous-échantillonnage automatique des signaux repose sur son sous-échantillonnage min/max, qui conserve les pics étroits et l'enveloppe des signaux bruités."
-
-msgid "**Third-party**:"
-msgstr "**Bibliothèques tierces** :"
 
 msgid "Python 3.10 or later is now required. Python 3.9 users must keep an earlier compatible release."
 msgstr "Python 3.10 ou ultérieur est désormais requis. Les utilisateurs de Python 3.9 doivent conserver une version antérieure compatible."

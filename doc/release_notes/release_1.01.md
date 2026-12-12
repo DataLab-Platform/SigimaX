@@ -1,5 +1,17 @@
 # Version 1.1 #
 
+## SigimaX Version 1.1.3 ##
+
+### Requirements ###
+
+* **PlotPyStack**:
+  * guidata 3.17.4 or later is required: an application based on the SigimaX main window no longer closes abruptly when a warning or any other output is written to its internal console while a plot is being drawn (e.g. with the signal statistics tool), and the HDF5 browser shows arrays containing infinite values without warnings.
+  * PlotPy 2.13.0 or later is required: the signal statistics tool shows the distance between its cursors, whatever the signals, and no longer emits warnings when its range contains no sample.
+
+### Fixes ###
+
+* Images containing infinite values but no NaN value, e.g. the result of a division by an image containing zeros, are now displayed: as in images containing NaN values, these values are replaced by 0 for display (fixes [Issue #87](https://github.com/DataLab-Platform/SigimaX/issues/87)).
+
 ## SigimaX Version 1.1.2 ##
 
 ### Requirements ###

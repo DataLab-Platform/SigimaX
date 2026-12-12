@@ -101,9 +101,9 @@ class ImageObjPlotPyAdapter(BaseObjPlotPyAdapter[ImageObj, MaskedXYImageItem]):
         o.zscalemin, o.zscalemax = item.get_lut_range()
 
     def __viewable_data(self) -> np.ndarray:
-        """Return viewable data"""
+        """Return viewable data, with NaN and infinite values replaced by 0"""
         data = self.obj.data.real
-        if np.any(np.isnan(data)):
+        if not np.isfinite(data).all():
             data = np.nan_to_num(data, posinf=0, neginf=0)
         return data
 

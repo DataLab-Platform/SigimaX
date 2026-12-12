@@ -19,7 +19,7 @@ End-user apps (DataLab, custom scientific apps)
 ### Technology Stack
 
 - **Python**: 3.10+ (`from __future__ import annotations`)
-- **Core**: guidata (≥3.17.3), PlotPy (≥2.12.1), Sigima (≥1.4.0), hdf5plugin (≥4.0), psutil (≥5.9.0)
+- **Core**: guidata (≥3.17.4), PlotPy (≥2.13.0), Sigima (≥1.4.2), hdf5plugin (≥4.0), psutil (≥5.9.0)
 - **GUI**: Qt via QtPy (PyQt5/PyQt6/PySide6)
 - **Testing**: pytest
 - **Linting**: Ruff (preferred), Pylint
@@ -413,8 +413,8 @@ Every new release entry in the release notes must include a dedicated **`### Req
 
 Distinguish three categories of dependencies:
 
-1. **DataLab-Platform** (`datalab-platform` ecosystem packages): `Sigima` (≥ 1.4.0)
-2. **PlotPyStack**: `guidata` (≥ 3.17.3), `PlotPy` (≥ 2.12.1), `PythonQwt`
+1. **DataLab-Platform** (`datalab-platform` ecosystem packages): `Sigima` (≥ 1.4.2)
+2. **PlotPyStack**: `guidata` (≥ 3.17.4), `PlotPy` (≥ 2.13.0), `PythonQwt`
 3. **Third-party** (and Python runtime): `Python` (`requires-python`), `hdf5plugin` (≥ 4.0), `psutil` (≥ 5.9.0), `PyQt5` (≥ 5.15.10), `setuptools` (≥ 77.0.3 for builds), etc.
 
 **Rules**:
